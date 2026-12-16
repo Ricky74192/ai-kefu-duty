@@ -1,0 +1,413 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Kefu Duty API",
+  "version": "1.0.0",
+  "description": "Machine-payable x402 utility APIs for cross-border e-commerce customer-service teams. Pay per call in USDC on Base; no account.",
+  "x-guidance": "Call POST /api/v1/customer-service-reply with {message}. Every paid route answers 402 with x402 payment instructions until paid; use an x402 client. Free catalog: GET /api. Contact: kefudutyhx1j0d@euploading.com",
+  "contact": {
+   "email": "kefudutyhx1j0d@euploading.com"
+  }
+ },
+ "paths": {
+  "/api/v1/customer-service-reply": {
+   "post": {
+    "operationId": "customerServiceReply",
+    "summary": "Classify a customer-service message and draft a reply",
+    "tags": [
+     "customer-service",
+     "ecommerce"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.020000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "category": {
+           "type": "string"
+          },
+          "confidence": {
+           "type": "number"
+          },
+          "reply": {
+           "type": "string"
+          },
+          "handoff": {
+           "type": "boolean"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "message": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "message"
+        ],
+        "additionalProperties": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/roi-calc": {
+   "post": {
+    "operationId": "roiCalc",
+    "summary": "Customer-service automation ROI calculator",
+    "tags": [
+     "customer-service",
+     "ecommerce"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.010000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "monthlyCost": {
+           "type": "number"
+          },
+          "monthlySavings": {
+           "type": "number"
+          },
+          "monthlyHours": {
+           "type": "number"
+          },
+          "annualSavings": {
+           "type": "number"
+          },
+          "paybackMonths": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "staff": {
+          "type": "number"
+         },
+         "salary": {
+          "type": "number"
+         },
+         "tickets": {
+          "type": "number"
+         },
+         "minutes": {
+          "type": "number"
+         },
+         "rate": {
+          "type": "number"
+         },
+         "packagePrice": {
+          "type": "number"
+         }
+        },
+        "additionalProperties": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/url-metadata": {
+   "get": {
+    "operationId": "urlMetadata",
+    "summary": "Fetch public webpage title, description, word count, excerpt",
+    "tags": [
+     "customer-service",
+     "ecommerce"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "url": {
+           "type": "string"
+          },
+          "status": {
+           "type": "number"
+          },
+          "title": {
+           "type": "string"
+          },
+          "description": {
+           "type": "string"
+          },
+          "wordCount": {
+           "type": "number"
+          },
+          "excerpt": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "url",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uri"
+      }
+     }
+    ]
+   }
+  },
+  "/api/v1/json-repair": {
+   "post": {
+    "operationId": "jsonRepair",
+    "summary": "Repair malformed JSON and return the parsed object",
+    "tags": [
+     "customer-service",
+     "ecommerce"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          },
+          "value": {}
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text"
+        ],
+        "additionalProperties": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/text-stats": {
+   "post": {
+    "operationId": "textStats",
+    "summary": "Return character/word/line counts and reading time",
+    "tags": [
+     "customer-service",
+     "ecommerce"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "chars": {
+           "type": "number"
+          },
+          "cjkChars": {
+           "type": "number"
+          },
+          "words": {
+           "type": "number"
+          },
+          "lines": {
+           "type": "number"
+          },
+          "readingMinutes": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text"
+        ],
+        "additionalProperties": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "operationId": "free_health",
+    "summary": "Free meta endpoint",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/api": {
+   "get": {
+    "operationId": "free_api",
+    "summary": "Free meta endpoint",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/llms.txt": {
+   "get": {
+    "operationId": "free_llms_txt",
+    "summary": "Free meta endpoint",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}
