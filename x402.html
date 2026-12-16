@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kefu Duty API — 机器付费 API 商店</title>
+<style>
+body{margin:0;background:#0b1220;color:#e2e8f0;font-family:-apple-system,"Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px}
+h1{font-size:44px;letter-spacing:-.03em;margin:0 0 8px}
+.sub{color:#94a3b8;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid #334155;border-radius:12px;padding:18px;background:#111c2e}
+code{color:#5eead4;word-break:break-all}
+.tag{display:inline-block;background:#0f766e;color:#fff;border-radius:99px;padding:2px 10px;font-size:12px}
+.foot{color:#94a3b8;font-size:13px;margin-top:28px}
+a{color:#5eead4}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="tag">x402 · pay-per-call · no account</div>
+<h1>Kefu Duty API</h1>
+<p class="sub">机器可调用的电商客服小工具 API。不用注册、不用 API key：每次调用用 USDC（Base 链）自动付费，HTTP 402 自动结算。</p>
+<div class="grid">
+<div class="card"><h3>POST /api/v1/customer-service-reply</h3><p>跨境电商客服工单 → 5 类分类 + 回复草稿 + 转人工标记。</p><p><code>$0.02 / call</code></p></div>
+<div class="card"><h3>POST /api/v1/roi-calc</h3><p>客服自动化 ROI：月省金额、省工时、年省、回本月数。</p><p><code>$0.01 / call</code></p></div>
+<div class="card"><h3>GET /api/v1/url-metadata</h3><p>公开网页 → title、description、字数、摘录。</p><p><code>$0.005 / call</code></p></div>
+<div class="card"><h3>POST /api/v1/json-repair</h3><p>修复坏 JSON（智能引号、尾逗号、代码围栏）。</p><p><code>$0.005 / call</code></p></div>
+<div class="card"><h3>POST /api/v1/text-stats</h3><p>字符数、中文字数、词数、行数、阅读时间。</p><p><code>$0.002 / call</code></p></div>
+<div class="card"><h3>免费元信息</h3><p><code>GET /api</code> · <code>GET /llms.txt</code> · <code>GET /health</code></p><p>目录与健康检查，免费。</p></div>
+</div>
+<p class="foot">收款地址（Base USDC）：<code>0xE99B0844eBa902D63Bd1fAcC2D3FC60d41dfCC50</code><br>用任意 x402 client 调：@x402/fetch、@x402/axios，或按 402 响应里的 paymentRequirements 自己付。</p>
+<p><a href="https://ricky74192.github.io/ai-kefu-duty/">← 人工服务页（旧业务，不主推）</a></p>
+</div></body></html>
