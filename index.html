@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 客服值班员 · 7 天上线</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#5b6474; --line:#dfe6ee; --bg:#f5f8fb;
+    --brand:#0b6b5a; --brand-dark:#084d41; --accent:#f59e0b; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(245,248,251,.94);backdrop-filter:blur(8px);z-index:10}
+  .logo{font-weight:800;letter-spacing:-.02em}
+  .logo span{color:var(--brand)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px}
+  nav a:hover{color:var(--brand)}
+  .hero{padding:76px 0 54px}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;color:var(--brand);font-weight:700;margin-bottom:14px}
+  h1{font-size:clamp(34px,5.4vw,60px);line-height:1.13;letter-spacing:-.035em;margin:0 0 20px;max-width:900px}
+  h1 em{font-style:normal;color:var(--brand)}
+  .sub{font-size:20px;color:var(--muted);max-width:720px;margin:0 0 28px}
+  .cta{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:14px 24px;border-radius:12px;font-weight:700;font-size:17px}
+  .cta:hover{background:var(--brand-dark)}
+  .cta-note{display:inline-block;margin-left:14px;color:var(--muted);font-size:14px}
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .badge b{display:block;font-size:26px;letter-spacing:-.02em}
+  .badge span{font-size:13px;color:var(--muted)}
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  h2{font-size:32px;letter-spacing:-.025em;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0 0 28px;font-size:17px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .quote{border-left:4px solid var(--accent);padding-left:14px;color:var(--ink);font-style:italic}
+  /* ROI */
+  .roi{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .roi label{display:block;font-size:14px;color:var(--muted);margin:16px 0 4px}
+  .roi input[type=number]{width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  .result{background:var(--brand);color:#fff;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:center}
+  .result .num{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+  .result .lbl{opacity:.85;font-size:14px}
+  .result hr{border:0;border-top:1px solid rgba(255,255,255,.25);margin:18px 0}
+  .result .small{font-size:14px;opacity:.95}
+  .fine{font-size:12px;color:var(--muted);margin-top:12px}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
+  .step{counter-increment:step;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step:before{content:"0" counter(step);font-weight:800;color:var(--brand);display:block;margin-bottom:8px}
+  .step h3{margin:0 0 4px;font-size:17px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;list-style:none;padding:0;margin:0}
+  .checklist li:before{content:"✓";color:var(--brand);font-weight:800;margin-right:8px}
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .price.feature{border:2px solid var(--brand);position:relative}
+  .price.feature:after{content:"主推";position:absolute;top:-12px;right:18px;background:var(--brand);color:#fff;font-size:12px;padding:2px 10px;border-radius:99px}
+  .price h3{margin:0 0 2px}
+  .price .amount{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:10px 0}
+  .price p,.price li{font-size:14px;color:var(--muted)}
+  .price ul{padding-left:18px;margin:0}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:700}
+  footer{padding:46px 0 70px;border-top:1px solid var(--line)}
+  .contactbox{background:var(--ink);color:#fff;border-radius:18px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .contactbox h2{margin:0 0 4px}
+  .contactbox p{margin:0;color:#cbd5e1}
+  .contactbox .wechat{font-size:22px;font-weight:800;white-space:nowrap}
+  @media (max-width:760px){.badges,.cards,.timeline{grid-template-columns:1fr}.roi{grid-template-columns:1fr}.prices{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}nav a{display:none}.contactbox{display:block}.contactbox .wechat{margin-top:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="logo">AI <span>客服值班员</span></div>
+  <div><a href="#roi">算一笔账</a><a href="#how">7 天流程</a><a href="#price">价格</a><a href="#cta">预约体检</a></div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">给 10–50 人跨境电商老板的客服降本方案</div>
+  <h1>7 天，给贵司配一个<br><em>不睡觉的 AI 客服值班员</em></h1>
+  <p class="sub">不换系统、不招人、不买软件。只把你每天最重复的客服活，交给一个会用你产品知识的 AI 值班员。</p>
+  <a class="cta" href="#cta">先做 30 分钟流程体检 →</a>
+  <span class="cta-note">¥99，下单可全额抵扣 · 只接 10–50 人跨境店</span>
+  <div class="badges">
+    <div class="badge"><b>1 分钟</b><span>首响时间从 4 小时变 1 分钟</span></div>
+    <div class="badge"><b>5 类</b><span>物流 / 退换 / 产品 / 发票 / 投诉 自动分类</span></div>
+    <div class="badge"><b>7 天</b><span>从收到工单到正式上线</span></div>
+  </div>
+</header>
+
+<section id="pain">
+  <h2>客服的一天，一半时间在回答同一件事</h2>
+  <p class="lead">你不是请不起客服，是请来的客服都在回“到哪了”。</p>
+  <div class="cards">
+    <div class="card"><h3>“我的包裹到哪了？”</h3><p class="quote">一问 2 分钟，一天几十次——物流类占咨询量的一大半。</p></div>
+    <div class="card"><h3>晚上 11 点，没人回</h3><p class="quote">站内信躺着，差评和退款先到了。</p></div>
+    <div class="card"><h3>招人越来越贵</h3><p>一个客服月薪 4,000–8,000 元，还要排班、培训、请假。</p></div>
+  </div>
+</section>
+
+<section id="roi">
+  <h2>先算一笔账：你的客服每月漏了多少钱？</h2>
+  <p class="lead">改数字，马上看到估算。只填 5 个空。</p>
+  <div class="roi">
+    <div>
+      <label for="staff">客服人数（人）</label>
+      <input id="staff" type="number" value="2" min="0" step="1">
+      <label for="salary">客服人均月薪（元）</label>
+      <input id="salary" type="number" value="6000" min="0" step="500">
+      <label for="tickets">日均咨询量（条）</label>
+      <input id="tickets" type="number" value="200" min="0" step="10">
+      <label for="mins">每条平均占用客服时间（分钟）</label>
+      <input id="mins" type="number" value="3" min="0" step="0.5">
+      <label for="rate">可自动处理的比例（%）</label>
+      <input id="rate" type="number" value="60" min="0" max="100" step="5">
+    </div>
+    <div class="result">
+      <div class="lbl">每月可省（估算）</div>
+      <div class="num" id="out">0</div>
+      <div class="lbl">元 / 月</div>
+      <hr>
+      <div class="small">每月省回 <b id="hours">0</b> 小时 · 一年 <b id="year">0</b> 元</div>
+      <div class="small">上线包 ¥9,800：<b id="payback">—</b> 个月回本</div>
+    </div>
+  </div>
+  <p class="fine">估算方法：客服总月薪 × 可自动处理比例；以月省金额抵扣 ¥9,800 上线包计算回本期。只做算术，不构成收益承诺。</p>
+</section>
+
+<section id="how">
+  <h2>7 天，怎么上线</h2>
+  <p class="lead">只做 1 条最重复的流程。不改变你现有的系统。</p>
+  <div class="timeline">
+    <div class="step"><h3>收料 D1–2</h3><p>100 条真实工单 + FAQ + 商品资料，去掉客户隐私。</p></div>
+    <div class="step"><h3>搭班 D3–5</h3><p>用你的知识建知识库，配分类和回复草稿，50 条工单跑评测。</p></div>
+    <div class="step"><h3>影子运行 D6–7</h3><p>AI 只起草，你们的人点发送。对比首响和采用率。</p></div>
+    <div class="step"><h3>交账 D7</h3><p>一页上线报告：处理量、自动解决率、省下多少小时。</p></div>
+  </div>
+</section>
+
+<section id="deliver">
+  <h2>上线后你拿到什么</h2>
+  <ul class="checklist">
+    <li>5 类工单自动分类，回复草稿 1 分钟生成</li>
+    <li>置信度低自动转人工，不乱答</li>
+    <li>50 条工单验收：≥80% 可直接发送</li>
+    <li>每周一张效果表；月度托管持续调优</li>
+    <li>不需要换任何现有系统</li>
+    <li>不达标不付尾款</li>
+  </ul>
+</section>
+
+<section id="price">
+  <h2>价格</h2>
+  <p class="lead">跟一个客服的月薪比：¥9,800 不到两个月人力成本。</p>
+  <div class="prices">
+    <div class="price"><h3>客服流程体检</h3><div class="amount">¥99</div><p>30 分钟访谈 + 一页《流程体检表》+ ROI 测算。下单可全额抵扣。</p></div>
+    <div class="price feature"><h3>客服 AI 值班员 · 上线包</h3><div class="amount">¥9,800</div><p>7 天上线 1 条流程，含 1 个月调优。</p><ul><li>50% 预付，验收后付尾款</li><li>50 条工单 ≥80% 可直接发</li><li>不达标退已付款</li></ul></div>
+    <div class="price"><h3>月度托管</h3><div class="amount">¥1,200<span style="font-size:15px">/月</span></div><p>监控、改知识库、每月效果报告。加购第 2 条流程 ¥6,000。</p></div>
+  </div>
+</section>
+
+<section id="pay">
+  <h2>收款方式：自托管钱包</h2>
+  <p class="lead">没有对公账户，只收加密货币。付款前请核对地址首尾。</p>
+  <div class="card">
+    <p><b>USDT（TRC-20，推荐，手续费低）</b><br><code style="word-break:break-all">TXGQAb6U1hVh7nNaY1d7f9cSMCB9wAyX1D</code></p>
+    <p><b>ETH / USDT / USDC（Ethereum 主网）</b><br><code style="word-break:break-all">0xE99B0844eBa902D63Bd1fAcC2D3FC60d41dfCC50</code></p>
+    <p>付款后发邮件至 <a href="mailto:kefudutyhx1j0d@euploading.com">kefudutyhx1j0d@euploading.com</a>：标题写「已付款」+ 交易哈希（txid）。确认到账后 24 小时内开始。</p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>常见问题</h2>
+  <details><summary>AI 乱答怎么办？</summary><p>前两周只做草稿，由你们的人点发送。置信度低自动转人工；50 条测试单里至少 80% 可以直接发，不达标不付尾款。</p></details>
+  <details><summary>数据安全吗？</summary><p>只用你给的 FAQ 和工单，不动你的后台；数据留在你的账户，签保密条款，不用于训练。</p></details>
+  <details><summary>要换系统吗？</summary><p>不换。先把工单导出到表格就能跑。</p></details>
+  <details><summary>我们客服会反对吗？</summary><p>不裁员、不改考核。AI 只做草稿，客服把重复问题交给它，只看真正的难单。</p></details>
+</section>
+
+<footer id="cta">
+  <div class="contactbox">
+    <div><h2>先做 30 分钟客服流程体检</h2><p>一天只接 2 个。回一句「体检」，48 小时给你一页报告。</p></div>
+    <div class="wechat">联系邮箱（自动收件）<br><span style="font-size:16px;font-weight:400">kefudutyhx1j0d@euploading.com</span><br><span style="font-size:14px;font-weight:400">发一句「体检」即可</span></div>
+  </div>
+  <p class="fine">AI 客服值班员 · 服务说明 · 2026-12</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  function num(id){ const v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function calc(){
+    const staff = num('staff'), salary = num('salary'), tickets = num('tickets'), mins = num('mins'), rate = Math.max(0, Math.min(100, num('rate'))) / 100;
+    const saveMoney = Math.round(staff * salary * rate);
+    const saveHours = Math.round(tickets * mins * 30 * rate / 60);
+    $('out').textContent = saveMoney.toLocaleString('zh-CN');
+    $('hours').textContent = saveHours.toLocaleString('zh-CN');
+    $('year').textContent = (saveMoney * 12).toLocaleString('zh-CN');
+    $('payback').textContent = saveMoney > 0 ? Math.max(0.1, 9800 / saveMoney).toFixed(1) : '—';
+  }
+  ['staff','salary','tickets','mins','rate'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+})();
+</script>
+</body>
+</html>

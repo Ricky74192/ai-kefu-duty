@@ -1,0 +1,5 @@
+*.zip
+*.dpapi
+wallet_private.json
+mail_account.json
+node_modules/
