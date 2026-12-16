@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客服 AI 值班员 · 20 条工单 demo</title>
+<style>
+body{margin:0;background:#f5f8fb;color:#0f172a;font-family:-apple-system,"Microsoft YaHei",sans-serif}
+.wrap{max-width:1250px;margin:0 auto;padding:28px}
+h1{letter-spacing:-.03em;margin:0 0 4px}
+.sub{color:#5b6474;margin:0 0 18px}
+.stats{display:flex;gap:12px;margin:18px 0}
+.stat{background:#fff;border:1px solid #dfe6ee;border-radius:12px;padding:12px 18px;font-size:14px}
+.stat b{font-size:24px;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dfe6ee;border-radius:12px;overflow:hidden;font-size:13px}
+th{background:#0b6b5a;color:#fff;text-align:left;padding:9px 8px;position:sticky;top:0}
+td{border-top:1px solid #e6edf3;padding:8px;vertical-align:top}
+tr.handoff{background:#fff8e8}
+.msg{max-width:270px}.draft{max-width:360px;color:#436}
+.tag{background:#e6f4f0;color:#0b6b5a;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.note{color:#5b6474;font-size:12px;margin-top:10px}
+</style></head><body><div class="wrap">
+<h1>客服 AI 值班员 · 工单分类 demo</h1>
+<p class="sub">20 条样例工单 → 5 类分类 → 回复草稿 → 转人工。黄底 = 转人工。</p>
+<div class="stats"><div class="stat"><b>20</b>条样例</div><div class="stat"><b>20/20</b>分类命中</div><div class="stat"><b>5</b>条给出自动草稿</div><div class="stat"><b>15</b>条转人工</div></div>
+<table><thead><tr><th>ID</th><th>客户消息</th><th>分类</th><th>置信度</th><th>回复草稿</th><th>转人工</th></tr></thead><tbody><tr class='handoff'><td>T001</td><td class='msg'>Hi, where is my order #A1024? It&#x27;s been 10 days.</td><td><span class='tag'>物流</span></td><td>0.65</td><td class='draft'>Hi, your order is on its way. Please check the tracking link on your order page. If there is no update within 48 hours, reply here and we&#x27;ll check for you.</td><td>是</td></tr>
+<tr class='handoff'><td>T002</td><td class='msg'>这个衣服我穿 M 码，身高 165 体重 50kg，选什么码？</td><td><span class='tag'>产品咨询</span></td><td>0.65</td><td class='draft'>您好，这款商品的尺码/材质信息在详情页有说明；请告诉我您的身高体重，我帮您推荐尺码。</td><td>是</td></tr>
+<tr class=''><td>T003</td><td class='msg'>I want to return the shoes, they are too small. How do I get a refund?</td><td><span class='tag'>退换</span></td><td>0.75</td><td class='draft'>Hi, please open a return request from your order page. We&#x27;ll confirm within 24 hours and send you the return address.</td><td>否</td></tr>
+<tr class='handoff'><td>T004</td><td class='msg'>可以开发票吗？公司抬头是深圳某某科技有限公司。</td><td><span class='tag'>发票</span></td><td>0.65</td><td class='draft'>您好，可以开具电子发票。请提供公司抬头和税号，我们会在 3 个工作日内发送到您的邮箱。</td><td>是</td></tr>
+<tr class='handoff'><td>T005</td><td class='msg'>收到的杯子碎了，我要投诉，给我赔偿！</td><td><span class='tag'>投诉</span></td><td>0.95</td><td class='draft'>—</td><td>是</td></tr>
+<tr class=''><td>T006</td><td class='msg'>When will my package arrive?</td><td><span class='tag'>物流</span></td><td>0.75</td><td class='draft'>Hi, your order is on its way. Please check the tracking link on your order page. If there is no update within 48 hours, reply here and we&#x27;ll check for you.</td><td>否</td></tr>
+<tr class='handoff'><td>T007</td><td class='msg'>Do you have this jacket in black? size large?</td><td><span class='tag'>产品咨询</span></td><td>0.65</td><td class='draft'>Hi, the size and material details are on the product page. Tell me your height and weight and I&#x27;ll recommend a size.</td><td>是</td></tr>
+<tr class=''><td>T008</td><td class='msg'>Please cancel my order #123 and refund.</td><td><span class='tag'>退换</span></td><td>0.75</td><td class='draft'>Hi, please open a return request from your order page. We&#x27;ll confirm within 24 hours and send you the return address.</td><td>否</td></tr>
+<tr class='handoff'><td>T009</td><td class='msg'>Can I get an invoice for order 5521?</td><td><span class='tag'>发票</span></td><td>0.65</td><td class='draft'>Hi, an invoice is available. Please provide your company name and tax number and we&#x27;ll email it within 3 business days.</td><td>是</td></tr>
+<tr class='handoff'><td>T010</td><td class='msg'>This is the second time I&#x27;ve messaged you. Terrible service, I&#x27;ll leave a 1-star review.</td><td><span class='tag'>投诉</span></td><td>0.95</td><td class='draft'>—</td><td>是</td></tr>
+<tr class=''><td>T011</td><td class='msg'>我的快递单号查不到物流信息</td><td><span class='tag'>物流</span></td><td>0.85</td><td class='draft'>您好，您的包裹已发出，请在订单页查看最新物流信息。若 48 小时内未更新，请回复本消息，我们会为您核查。</td><td>否</td></tr>
+<tr class='handoff'><td>T012</td><td class='msg'>面料是不是纯棉？会不会缩水</td><td><span class='tag'>产品咨询</span></td><td>0.65</td><td class='draft'>您好，这款商品的尺码/材质信息在详情页有说明；请告诉我您的身高体重，我帮您推荐尺码。</td><td>是</td></tr>
+<tr class='handoff'><td>T013</td><td class='msg'>换货的地址填哪里？</td><td><span class='tag'>退换</span></td><td>0.65</td><td class='draft'>您好，退货请先在订单页发起申请，我们会在 24 小时内确认并发送退货地址。</td><td>是</td></tr>
+<tr class='handoff'><td>T014</td><td class='msg'>订单号 8899 的发票什么时候能开</td><td><span class='tag'>发票</span></td><td>0.65</td><td class='draft'>您好，可以开具电子发票。请提供公司抬头和税号，我们会在 3 个工作日内发送到您的邮箱。</td><td>是</td></tr>
+<tr class='handoff'><td>T015</td><td class='msg'>产品有异味，质量太差了</td><td><span class='tag'>投诉</span></td><td>0.95</td><td class='draft'>—</td><td>是</td></tr>
+<tr class='handoff'><td>T016</td><td class='msg'>有没有优惠券？</td><td><span class='tag'>other</span></td><td>0.30</td><td class='draft'>—</td><td>是</td></tr>
+<tr class=''><td>T017</td><td class='msg'>Has my order shipped? Tracking number please</td><td><span class='tag'>物流</span></td><td>0.75</td><td class='draft'>Hi, your order is on its way. Please check the tracking link on your order page. If there is no update within 48 hours, reply here and we&#x27;ll check for you.</td><td>否</td></tr>
+<tr class='handoff'><td>T018</td><td class='msg'>I received only one of two items, missing item.</td><td><span class='tag'>投诉</span></td><td>0.95</td><td class='draft'>—</td><td>是</td></tr>
+<tr class='handoff'><td>T019</td><td class='msg'>How do I change my shipping address?</td><td><span class='tag'>other</span></td><td>0.30</td><td class='draft'>—</td><td>是</td></tr>
+<tr class='handoff'><td>T020</td><td class='msg'>The color is different from your pictures.</td><td><span class='tag'>投诉</span></td><td>0.95</td><td class='draft'>—</td><td>是</td></tr></tbody></table>
+<p class="note">这是规则关键词版 demo，只演示「分类→草稿→转人工」的流程；真实交付用客户自己的 FAQ + 大模型，并用 50 条工单验收集验收。</p>
+</div></body></html>
