@@ -1,0 +1,13 @@
+{
+  "protocol": "L402",
+  "network": "Bitcoin Lightning",
+  "server": "https://0d8391201498c890-18-179-29-72.serveousercontent.com",
+  "how": "POST/GET endpoint -> HTTP 402 with WWW-Authenticate: L402 macaroon=\"...\", invoice=\"...\". Pay invoice, retry with Authorization: L402 <macaroon>:<preimage>.",
+  "endpoints": [
+    {"path": "/l402/api/v1/customer-service-reply", "method": "POST", "price_sats": 20, "description": "Classify a cross-border e-commerce customer service message + draft reply"},
+    {"path": "/l402/api/v1/roi-calc", "method": "POST", "price_sats": 10, "description": "Customer-service automation ROI calculator"},
+    {"path": "/l402/api/v1/url-metadata", "method": "GET", "price_sats": 5, "description": "Public webpage title/description/word-count/excerpt"},
+    {"path": "/l402/api/v1/json-repair", "method": "POST", "price_sats": 5, "description": "Repair malformed JSON"},
+    {"path": "/l402/api/v1/text-stats", "method": "POST", "price_sats": 2, "description": "Text stats and reading time"}
+  ]
+}

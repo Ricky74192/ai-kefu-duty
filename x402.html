@@ -22,6 +22,7 @@ a{color:#5eead4}
 <h1>Kefu Duty API</h1>
 <p class="sub">机器可调用的电商客服小工具 API。不用注册、不用 API key：每次调用用 USDC（Base 链）自动付费，HTTP 402 自动结算。</p>
 <p style="background:#111c2e;border:1px solid #334155;border-radius:8px;padding:10px 14px"><b>在线端点：</b><a href="https://0d8391201498c890-18-179-29-72.serveousercontent.com">https://0d8391201498c890-18-179-29-72.serveousercontent.com</a> · <a href="https://0d8391201498c890-18-179-29-72.serveousercontent.com/llms.txt">/llms.txt</a> · <a href="https://0d8391201498c890-18-179-29-72.serveousercontent.com/api">/api</a> · <a href="x402.json">x402.json</a></p>
+<p style="background:#111c2e;border:1px solid #334155;border-radius:8px;padding:10px 14px">⚡ <b>Bitcoin Lightning · L402</b>：同样 5 个接口加 <code>/l402</code> 前缀（如 <code>POST /l402/api/v1/customer-service-reply</code>），sats 计价 20/10/5/5/2 sats。402 响应带 <code>WWW-Authenticate: L402 macaroon=..., invoice=...</code>，付 Lightning 发票即解锁。</p>
 <div class="grid">
 <div class="card"><h3>POST /api/v1/customer-service-reply</h3><p>跨境电商客服工单 → 5 类分类 + 回复草稿 + 转人工标记。</p><p><code>$0.02 / call</code></p></div>
 <div class="card"><h3>POST /api/v1/roi-calc</h3><p>客服自动化 ROI：月省金额、省工时、年省、回本月数。</p><p><code>$0.01 / call</code></p></div>
