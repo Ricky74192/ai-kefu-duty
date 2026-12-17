@@ -5,7 +5,7 @@
   "homepage": "https://ricky74192.github.io/ai-kefu-duty/x402.html",
   "resources": [
     {
-      "resource": "https://solitary-morning-4c5fh.trybore.com/api/v1/customer-service-reply",
+      "resource": "https://floral-limit-r20fa.trybore.com/api/v1/customer-service-reply",
       "type": "http",
       "x402Version": 2,
       "description": "Classify a cross-border e-commerce customer service message into 5 categories and draft a reply.",
@@ -14,25 +14,25 @@
       "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "20000", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0xE99B0844eBa902D63Bd1fAcC2D3FC60d41dfCC50"}]
     },
     {
-      "resource": "https://solitary-morning-4c5fh.trybore.com/api/v1/roi-calc",
+      "resource": "https://floral-limit-r20fa.trybore.com/api/v1/roi-calc",
       "type": "http", "x402Version": 2, "method": "POST", "price": "0.01 USDC",
       "description": "Compute e-commerce customer-service automation ROI.",
       "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "10000", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0xE99B0844eBa902D63Bd1fAcC2D3FC60d41dfCC50"}]
     },
     {
-      "resource": "https://solitary-morning-4c5fh.trybore.com/api/v1/url-metadata",
+      "resource": "https://floral-limit-r20fa.trybore.com/api/v1/url-metadata",
       "type": "http", "x402Version": 2, "method": "GET", "price": "0.005 USDC",
       "description": "Fetch a public webpage and return title, description, word count and excerpt.",
       "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "5000", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0xE99B0844eBa902D63Bd1fAcC2D3FC60d41dfCC50"}]
     },
     {
-      "resource": "https://solitary-morning-4c5fh.trybore.com/api/v1/json-repair",
+      "resource": "https://floral-limit-r20fa.trybore.com/api/v1/json-repair",
       "type": "http", "x402Version": 2, "method": "POST", "price": "0.005 USDC",
       "description": "Repair malformed JSON and return the parsed object.",
       "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "5000", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0xE99B0844eBa902D63Bd1fAcC2D3FC60d41dfCC50"}]
     },
     {
-      "resource": "https://solitary-morning-4c5fh.trybore.com/api/v1/text-stats",
+      "resource": "https://floral-limit-r20fa.trybore.com/api/v1/text-stats",
       "type": "http", "x402Version": 2, "method": "POST", "price": "0.002 USDC",
       "description": "Return character count, Chinese char count, word count, line count and reading time for text.",
       "accepts": [{"scheme": "exact", "network": "eip155:8453", "amount": "2000", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "payTo": "0xE99B0844eBa902D63Bd1fAcC2D3FC60d41dfCC50"}]
